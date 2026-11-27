@@ -433,7 +433,7 @@ section.content {
 .download-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 70px;
+  gap: 64px;
   align-items: center;
 }
 
@@ -442,11 +442,10 @@ section.content {
 }
 
 .download-art>img {
+  width: 100%;
   border: 2px solid #926d35;
   border-radius: 18px;
-  aspect-ratio: 1.35;
-  object-fit: cover;
-  object-position: 78% center;
+  box-shadow: 0 0 0 4px #080514, 0 14px 40px #0008;
 }
 
 .download-art .mini-icon {
@@ -454,8 +453,8 @@ section.content {
   width: 92px;
   height: 92px;
   aspect-ratio: 1;
-  bottom: -28px;
-  left: 25px;
+  bottom: -30px;
+  right: 26px;
   border: 3px solid var(--gold-hi);
   border-radius: 20px;
   box-shadow: 0 5px 15px #0009;
@@ -475,30 +474,24 @@ section.content {
   border: 2px solid #b4873f;
   box-shadow: 0 0 0 4px #080514,0 7px 0 #050310;
   border-radius: 15px;
-  padding: 28px;
-}
-
-.ribbon {
-  font-family: Russo;
-  color: var(--gold-hi);
-  font-size: 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #77572f;
-  margin-bottom: 22px;
+  padding: 24px 28px;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  gap: 24px;
 }
 
-.badge-soon {
-  font: 14px Rajdhani;
-  color: #c6eaf0;
-  letter-spacing: .7px;
-  background: #163642;
-  border: 1px solid #346272;
-  border-radius: 6px;
-  padding: 5px 9px;
-  white-space: nowrap;
+.download-get {
+  flex: 1;
+  min-width: 0;
+}
+
+.download-panel .play-badge {
+  max-width: 100%;
+  margin-left: -10px;
+}
+
+.download-panel .play-badge img {
+  width: 280px;
 }
 
 .store-disabled {
@@ -530,16 +523,45 @@ section.content {
   margin-top: 5px;
 }
 
-.download-panel p {
+.download-panel .download-facts {
   font-size: 17px;
-  line-height: 1.5;
-  margin: 20px 0 0;
+  letter-spacing: .3px;
+  color: var(--gold-hi);
+  margin: 10px 0 0;
 }
 
-.download-panel .notice {
-  border-top: 1px solid #4b3a5d;
-  padding-top: 16px;
+.download-facts span {
+  white-space: nowrap;
+}
+
+.download-panel .download-updates {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+}
+
+.download-qr {
+  margin: 0;
+  flex: none;
+  max-width: 160px;
+  padding-left: 28px;
+  border-left: 1px solid #4b3a5d;
+  text-align: center;
+}
+
+.download-qr svg {
+  display: block;
+  width: 132px;
+  height: 132px;
+  margin: auto;
+  border-radius: 8px;
+}
+
+.download-qr figcaption {
+  margin-top: 8px;
   font-size: 15px;
+  line-height: 1.3;
+  color: var(--muted);
 }
 
 .download-features {
@@ -662,11 +684,23 @@ a:hover {
   }
 
   .download-grid {
+    grid-template-columns: 1fr;
     gap: 35px;
   }
 
   .download-copy h1 {
     font-size: 38px;
+  }
+
+  .download-qr {
+    display: none;
+  }
+}
+
+/* QR só serve a quem está no computador: some também em tela de toque (tablet deitado). */
+@media (hover: none) and (pointer: coarse) {
+  .download-qr {
+    display: none;
   }
 }
 
@@ -881,10 +915,6 @@ a:hover {
     gap: 32px;
   }
 
-  .download-copy {
-    grid-row: 1;
-  }
-
   .download-copy h1 {
     font-size: 37px;
   }
@@ -894,25 +924,19 @@ a:hover {
   }
 
   .download-panel {
-    padding: 22px;
-  }
-
-  .ribbon {
-    font-size: 18px;
+    padding: 20px 22px;
   }
 
   .download-art {
     margin-top: 0;
   }
 
-  .download-art>img {
-    aspect-ratio: 1.5;
-  }
-
   .download-art .mini-icon {
-    width: 75px;
-    height: 75px;
-    bottom: -20px;
+    width: 64px;
+    height: 64px;
+    bottom: -18px;
+    right: 16px;
+    border-radius: 15px;
   }
 
   .download-features {
@@ -960,7 +984,6 @@ a:hover {
 .lang-switch abbr { text-decoration: none; }
 .summary h2, .summary p { margin: 0; }
 .summary h2 { margin-bottom: 4px; }
-.ribbon h2 { font-size: 20px; color: var(--gold-hi); margin: 0; }
 .store-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
 .store-buttons > small { flex-basis: 100%; color: var(--muted); font-size: 16px; }
 .play-badge { display: inline-block; max-width: 240px; }
@@ -978,7 +1001,6 @@ a:hover {
   .hero-bg { inset: auto 0 0; height: 425px; object-position: 90% bottom; }
   .hero::before { background: linear-gradient(180deg, #0d0921 0%, #100927e8 37%, #10092700 62%); }
   .lang-switch { padding-left: 12px; }
-  .ribbon h2 { font-size: 18px; }
 }
 
 /* Aviso de cookies (#450): só para quem tem fuso da Europa; o script cria e remove. */

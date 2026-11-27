@@ -15,10 +15,13 @@ export const PLAY_REFERRER_DEFAULT = { utm_source: 'direct', utm_medium: 'site',
 /** Intervalo (ms) antes do redirecionamento automático para a Play Store em /jogar e /play (#1237). */
 export const PLAY_REDIRECT_DELAY_MS = 200;
 
+/** Referrer do QR code da página Baixar: o padrão do site com `utm_medium=qr` (fixo no build, o script não o altera). */
+export const PLAY_REFERRER_QR = { ...PLAY_REFERRER_DEFAULT, utm_medium: 'qr' };
+
 /** Link da ficha da Play com o referrer padrão do site. O script troca a origem pela da visita. */
-export function playStoreHref(storeUrl: string): string {
+export function playStoreHref(storeUrl: string, referrer: Record<string, string> = PLAY_REFERRER_DEFAULT): string {
   const url = new URL(storeUrl);
-  url.searchParams.set('referrer', new URLSearchParams(PLAY_REFERRER_DEFAULT).toString());
+  url.searchParams.set('referrer', new URLSearchParams(referrer).toString());
   return url.toString();
 }
 

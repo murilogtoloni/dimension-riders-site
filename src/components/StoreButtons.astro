@@ -15,7 +15,7 @@ const hasApk = APK_URL !== '';
 <div class="store-buttons">
   {hasStore ? (
     <a class="play-badge" href={playStoreHref(PLAY_STORE_URL)} data-play-link>
-      <Image src={locale === 'pt' ? ptBadge : enBadge} alt={t(locale, 'buttons.playStore')} width={220} format="png" loading="eager" />
+      <Image src={locale === 'pt' ? ptBadge : enBadge} alt={t(locale, 'buttons.playStore')} width={280} densities={[1, 2]} format="png" loading="eager" />
     </a>
   ) : (
     <button class="store-disabled" disabled>

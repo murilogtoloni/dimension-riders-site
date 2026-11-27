@@ -1,4 +1,5 @@
 ---
+import PlayQr from '../components/PlayQr.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { Image } from 'astro:assets';
 import feature from '../images/feature.webp';
@@ -15,24 +16,22 @@ const { locale } = Astro.props;
     <div class="wrap">
       <div class="download-grid">
         <div class="download-art">
-          <Image src={feature} alt={t(locale, 'download.artAlt')} widths={[480, 640, 1024]} sizes="(max-width: 600px) 90vw, 540px" loading="eager" />
-          <Image class="mini-icon" src={icon} alt={t(locale, 'site.name')} width={92} loading="lazy" />
+          <!-- Recurso gráfico da ficha inteiro, na proporção real (1024×500): o logo fica na borda esquerda. -->
+          <Image src={feature} alt={t(locale, 'download.artAlt')} widths={[480, 720, 1024]} sizes="(max-width: 850px) calc(100vw - 36px), 620px" loading="eager" />
+          <Image class="mini-icon" src={icon} alt="" width={92} densities={[1, 2]} loading="lazy" />
         </div>
         <div class="download-copy">
           <div class="eyebrow">{t(locale, 'download.eyebrow')}</div>
           <h1>{t(locale, 'download.headline')}</h1>
           <p>{t(locale, 'download.intro')}</p>
           <div class="download-panel">
-            <div class="ribbon">
-              <h2>{t(locale, 'download.storeTitle')}</h2>
-              {!PLAY_STORE_URL && <span class="badge-soon">{t(locale, 'download.soon')}</span>}
+            <div class="download-get">
+              <StoreButtons locale={locale} />
+              <p class="download-facts">{t(locale, 'download.facts').split(' · ').map((fact, i) => <>{i > 0 && ' · '}<span>{fact}</span></>)}</p>
+              <p class="download-updates">{PLAY_STORE_URL === '' ? t(locale, 'download.storeSoon') : t(locale, 'download.storeReady')}</p>
+              {!PLAY_STORE_URL && !APK_URL && <p class="download-updates">{t(locale, 'download.unavailable')}</p>}
             </div>
-            <StoreButtons locale={locale} />
-            <p>{PLAY_STORE_URL === '' ? t(locale, 'download.storeSoon') : t(locale, 'download.storeReady')}</p>
-            <p class="notice">
-              {!PLAY_STORE_URL && !APK_URL && <>{t(locale, 'download.unavailable')}<br /></>}
-              {t(locale, 'download.requirements')}
-            </p>
+            <PlayQr locale={locale} />
           </div>
         </div>
       </div>

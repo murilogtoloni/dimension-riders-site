@@ -1,0 +1,21 @@
+---
+import { PLAY_STORE_URL } from '../config';
+import { t, type Locale } from '../i18n';
+import { PLAY_REFERRER_QR, playStoreHref } from '../metrics';
+import { qrSvg } from '../qr';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+// QR para quem está no computador abrir a ficha no celular; oculto no celular pelo CSS (.download-qr).
+const href = PLAY_STORE_URL === '' ? '' : playStoreHref(PLAY_STORE_URL, PLAY_REFERRER_QR);
+const qr = href === '' ? null : qrSvg(href);
+---
+{qr && (
+  <figure class="download-qr" data-qr-href={href}>
+    <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={t(locale, 'download.qrAlt')} shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <rect width={qr.size} height={qr.size} fill="#fff" />
+      <path d={qr.path} fill="#0b0820" />
+    </svg>
+    <figcaption>{t(locale, 'download.qrCaption')}</figcaption>
+  </figure>
+)}

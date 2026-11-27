@@ -19,7 +19,7 @@ npm run check    # build + testes (o que o deploy roda)
 | Mudar um texto de interface | `src/i18n/en.json` e `src/i18n/pt.json` (as chaves têm que bater; `npm test` confere) |
 | Mudar a história ou a privacidade | `src/content/fold.<idioma>.md`, `src/content/privacy.<idioma>.md` |
 | Adicionar capturas de tela | jogue PNG/JPG em `src/images/shots/` (ordem por nome de arquivo) |
-| Ligar o botão da Play Store | `PLAY_STORE_URL` em `src/config.ts` (o link sai com `referrer` de UTM; ver Métricas) |
+| Ligar o botão da Play Store | `PLAY_STORE_URL` em `src/config.ts` (o link sai com `referrer` de UTM; ver Métricas). A página Baixar mostra também, só no computador, um QR code da ficha com `utm_medium=qr`, desenhado no build em `src/qr.ts` (pacote `uqr`, sem script no cliente nem serviço externo) |
 | Ligar as métricas | `GA_MEASUREMENT_ID` em `src/config.ts` (ver Métricas) |
 | Links do Compartilhar do jogo | `src/share.ts` (`/<idioma>/s/<tipo>`: v vitória, r recorde, q quase, d Fenda do Dia, t Sequência; a página tem prévia própria e leva à Início com `utm_source=share`); o jogo monta o link em `DailyShare.cs` (dimension-riders#1321) |
 | Nova versão do APK | `APK_URL` (endereço público) e `APP_VERSION` em `src/config.ts`; vazio oculta o APK |
