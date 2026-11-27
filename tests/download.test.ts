@@ -111,6 +111,16 @@ describe('página Baixar', () => {
       expect(css).toMatch(/@media \(hover:none\) and \(pointer:coarse\)\{\.download-qr\{display:none\}/);
     });
 
+    it('desce para baixo do selo quando o cartão é estreito, sem passar por cima do oculto no celular', () => {
+      const css = builtCss();
+      // Entre ~851 e ~1160 px o cartão tem menos de 470 px: o QR vira uma linha própria e o selo mantém o tamanho.
+      const container = css.match(/@container \((max-width:|width<=)470px\)\{(.*?\})\}/)?.[2] ?? '';
+      expect(container).toMatch(/\.download-qr\{[^}]*flex-basis:100%/);
+      expect(css).toMatch(/\.download-panel\{[^}]*container-type:inline-size/);
+      // A regra do cartão estreito vem antes das que escondem o QR no celular, que precisam vencer.
+      expect(css.indexOf('@container')).toBeLessThan(css.indexOf('.download-qr{display:none}'));
+    });
+
     it('tem a margem branca de 4 módulos e só desenha dentro dela', () => {
       const qr = qrSvg('https://example.com/');
       expect(QR_QUIET_ZONE).toBe(4);
