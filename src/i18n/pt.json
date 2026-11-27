@@ -54,13 +54,13 @@
     "intro": "Capturas reais. Armas, invasores e mundos para atravessar.",
     "enlarge": "Ampliar captura: {name}",
     "forest": "Na Floresta Primeva",
-    "forestAlt": "Corrida na Floresta Primeva: Cavaleiro e invasores junto à muralha.",
+    "forestAlt": "O Cavaleiro atira num grupo de criaturas da Floresta Primeva, com números de dano no ar.",
     "gear": "Na Engrenagem",
-    "gearAlt": "Corrida na Engrenagem: Cavaleiro enfrentando criaturas de máquinas.",
-    "lava": "Na Caldeira",
-    "lavaAlt": "Corrida na Caldeira: Cavaleiro, criaturas e efeitos do combate.",
-    "arsenal": "Prepare seu equipamento",
-    "arsenalAlt": "Menu Equipar com o Cavaleiro, armas, armaduras e runas."
+    "gearAlt": "O Cavaleiro enfrenta inimigos mecânicos no chão de metal da Engrenagem, com o cajado de raio.",
+    "lava": "Na Geleira",
+    "lavaAlt": "O Cavaleiro dispara um tiro de gelo num bando de criaturas da Geleira, com gelo se espalhando na neve.",
+    "arsenal": "No Arsenal: folha do equipamento",
+    "arsenalAlt": "Tela do Arsenal com os espaços de equipamento do Cavaleiro e a folha de um bacamarte de aço épico."
   },
   "cta": {
     "title": "Sua Estilha está puxando.",

@@ -54,13 +54,13 @@
     "intro": "Real screenshots. Weapons, invaders and worlds to cross.",
     "enlarge": "Enlarge screenshot: {name}",
     "forest": "In the Primeval Forest",
-    "forestAlt": "Primeval Forest run: Rider and invaders by the wall.",
+    "forestAlt": "The Rider shoots a crowd of creatures in the Primeval Forest while damage numbers pop.",
     "gear": "In Gearworks",
-    "gearAlt": "Gearworks run: Rider fighting machine creatures.",
-    "lava": "In Caldera",
-    "lavaAlt": "Caldera run: Rider, creatures and combat effects.",
-    "arsenal": "Prepare your equipment",
-    "arsenalAlt": "Equipment menu showing the Rider, weapons, armor and runes."
+    "gearAlt": "The Rider faces mechanical enemies on the metal floor of Gearworks, lightning staff in hand.",
+    "lava": "In Glacier",
+    "lavaAlt": "The Rider fires a frost shot into a pack of Glacier creatures, with ice spreading on the snow.",
+    "arsenal": "In the Arsenal: equipment sheet",
+    "arsenalAlt": "Arsenal screen with the Rider's equipment slots and the sheet of an epic steel blunderbuss."
   },
   "cta": {
     "title": "Your Shard is pulling.",

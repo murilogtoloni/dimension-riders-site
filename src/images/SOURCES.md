@@ -6,7 +6,14 @@ Issue: #208. Murilo aprovou a direção A pelo painel em 2026-10-05.
 - `icon.webp`: arte aprovada da ficha #117 (direção A da #260), `docs/store/graphics/AppIcon_512.png` do jogo.
 - `characters/knight.webp`: `art/characters/references/knight_golden.png` do jogo.
 - `characters/chaser.webp`, `forest-tyrant.webp`, `lava-tyrant.webp`: conceitos em `dimension-riders-art/characters/{forest/chaser,forest/tyrant,lava/tyrant}/1-concept/concept.png`. Identificados como arte de conceito no site.
-- `shots/{pt,en}/{forest,gear,lava,arsenal}.webp`: capturas `docs/store/screenshots/{pt,en}/{2-run-0,3-run-1,4-run-2,5-arsenal}.png` da #117 (a `6-fold` saiu com a página da Dobra nova, #339). Cada idioma usa a própria HUD e menus.
+- `shots/{pt,en}/{forest,gear,lava,arsenal}.webp`: atualizadas em 27/11/2026 com as capturas já aprovadas da Play,
+  pacote `docs/store/` da produção `365899736` (manifesto #1686, menus de 09/11 e combates da #1116).
+  Mapeamento: `forest` ← `5-run-forest.png`; `gear` ← `2-run-gearworks.png`; `lava` ← `3-run-glacier.png`;
+  `arsenal` ← `4-gear-sheet.png`. O nome de arquivo/chave `lava` é legado da posição da galeria: agora exibe
+  **Geleira / Glacier**, com legenda e alt text correspondentes, não Caldeira.
+  Cada idioma usa sua própria HUD e menus. Os oito PNGs foram convertidos com Sharp para WebP, qualidade 90,
+  mantendo 1080×1920, sem corte nem alteração de composição. Alt texts copiados de `docs/store/ALT-TEXT.md`
+  em PT/EN. São as imagens hoje servidas pela Play, não capturas novas do binário de 27/11.
 - `public/selo.svg`: `art/mark/selo.svg` do jogo; mesmo Selo do favicon.
 - `badges/en-google-play.png` e `pt-google-play.png`: selos oficiais baixados de [Google Play, inglês](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png) e [português](https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png). Só exibidos com `PLAY_STORE_URL` preenchido. Sem redesenho ou corte.
 
