@@ -5,7 +5,7 @@ Escreva para [support@dimensionriders.app](mailto:support@dimensionriders.app), 
 Para a gente achar o problema mais rápido, conte:
 
 - o modelo do celular e a versão do Android;
-- a versão do jogo, que aparece no rodapé dos Ajustes (por exemplo, v0.1.0);
+- a versão do jogo, que aparece no rodapé dos Ajustes (por exemplo, v1.0.0);
 - se o problema for da conta ou do progresso, o código de suporte da conta (Ajustes > Conta > Código de suporte; um toque copia);
 - o que você fazia quando aconteceu e, se puder, um print ou um vídeo curto.
 

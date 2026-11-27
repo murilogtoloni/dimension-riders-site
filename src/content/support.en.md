@@ -5,7 +5,7 @@ Email [support@dimensionriders.app](mailto:support@dimensionriders.app), in Engl
 To help us find the problem faster, tell us:
 
 - your phone model and Android version;
-- the game version, shown at the bottom of Settings (for example, v0.1.0);
+- the game version, shown at the bottom of Settings (for example, v1.0.0);
 - if the problem is about the account or the progress, the account's support code (Settings > Account > Support code; one tap copies it);
 - what you were doing when it happened and, if you can, a screenshot or a short video.
 

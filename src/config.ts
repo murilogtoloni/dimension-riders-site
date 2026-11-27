@@ -4,13 +4,13 @@
 export const PLAY_STORE_LISTING_URL = 'https://play.google.com/store/apps/details?id=app.dimensionriders';
 
 /** Link da ficha pública na Play Store. Vazio: botão Android em breve; preenchido (PLAY_STORE_LISTING_URL): selo oficial com link e redirect em /jogar e /play. */
-export const PLAY_STORE_URL = '';
+export const PLAY_STORE_URL = PLAY_STORE_LISTING_URL;
 
 /** Vazio até existir APK público. Releases do repositório privado não abrem para visitantes. */
 export const APK_URL = '';
 
 /** Versão exibida na página Baixar. Atualizar a cada release do jogo. */
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '1.0.0';
 
 export const CONTACT_EMAIL = 'support@dimensionriders.app';
 
