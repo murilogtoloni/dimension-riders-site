@@ -11,11 +11,14 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const hasStore = PLAY_STORE_URL !== '';
 const hasApk = APK_URL !== '';
+// Os PNGs oficiais têm margens diferentes: o inglês tem 41/646 de transparência de cada lado, o português nenhuma.
+// Larguras que deixam a parte visível do selo com os mesmos ~280 px nos dois idiomas (o CSS compensa a margem).
+const BADGE_WIDTH: Record<Locale, number> = { en: 320, pt: 280 };
 ---
 <div class="store-buttons">
   {hasStore ? (
-    <a class="play-badge" href={playStoreHref(PLAY_STORE_URL)} data-play-link>
-      <Image src={locale === 'pt' ? ptBadge : enBadge} alt={t(locale, 'buttons.playStore')} width={280} densities={[1, 2]} format="png" loading="eager" />
+    <a class={`play-badge play-badge-${locale}`} href={playStoreHref(PLAY_STORE_URL)} data-play-link>
+      <Image src={locale === 'pt' ? ptBadge : enBadge} alt={t(locale, 'buttons.playStore')} width={BADGE_WIDTH[locale]} densities={[1, 2]} format="png" loading="eager" />
     </a>
   ) : (
     <button class="store-disabled" disabled>

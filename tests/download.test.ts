@@ -58,8 +58,10 @@ describe('página Baixar', () => {
       expect(panel).toContain(`<p class="download-facts">${facts.map((f) => `<span>${f}</span>`).join(' · ')}</p>`);
       if (PLAY_STORE_URL !== '') {
         // O selo oficial é o primeiro elemento do cartão, sem texto antes dele.
-        expect(panel.indexOf('class="play-badge"')).toBeLessThan(panel.indexOf('download-facts'));
-        expect(panel).toMatch(/class="play-badge"[^>]*>\s*<img[^>]*width="280"/);
+        expect(panel.indexOf('class="play-badge')).toBeLessThan(panel.indexOf('download-facts'));
+        // Parte visível do selo com ~280 px nos dois idiomas (o PNG inglês tem margem transparente de 41/646 por lado).
+        const width = path.startsWith('/en/') ? 320 : 280;
+        expect(panel).toMatch(new RegExp(`class="play-badge play-badge-${path.startsWith('/en/') ? 'en' : 'pt'}"[^>]*>\\s*<img[^>]*width="${width}"`));
       }
     }
   });

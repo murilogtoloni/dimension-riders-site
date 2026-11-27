@@ -487,11 +487,20 @@ section.content {
 
 .download-panel .play-badge {
   max-width: 100%;
-  margin-left: -10px;
 }
 
 .download-panel .play-badge img {
   width: 280px;
+}
+
+/* Selo inglês: a margem transparente do PNG (20 px a 320 px) sai para fora, alinhando o selo ao texto. */
+.download-panel .play-badge-en {
+  max-width: calc(100% + 40px);
+  margin: -8px -20px;
+}
+
+.download-panel .play-badge-en img {
+  width: 320px;
 }
 
 .store-disabled {
